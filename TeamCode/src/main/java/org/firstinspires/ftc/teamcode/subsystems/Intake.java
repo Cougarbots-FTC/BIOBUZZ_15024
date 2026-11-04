@@ -67,4 +67,15 @@ public class Intake {
     public void intakeOff() {
         intakeMotor1.setPower(0);
     }
+
+    // Run delivery motor during autonomous shooting
+    public void deliveryOn(double power) {
+        intakeMotor2.setPower(
+                Math.max(-1.0, Math.min(1.0, power)));
+    }
+
+    // Stop delivery motor
+    public void deliveryOff() {
+        intakeMotor2.setPower(0);
+    }
 }

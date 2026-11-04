@@ -9,7 +9,7 @@ public class Delivery {
     private final OpMode opMode;
     private final DcMotor deliveryMotor;
 
-    private static final double DELIVERY_POWER = 0.7;
+    private static final double DELIVERY_POWER = 1.5;
     private static final double TRIGGER_THRESHOLD = 0.1;
 
     public Delivery(OpMode opMode) {

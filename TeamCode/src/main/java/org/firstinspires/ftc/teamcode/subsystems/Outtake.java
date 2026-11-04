@@ -6,6 +6,7 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.Gamepad;
+import com.qualcomm.robotcore.hardware.Servo;
 
 public class Outtake {
 
@@ -16,6 +17,7 @@ public class Outtake {
     // OpMode and controller
     private final OpMode opMode;
     private final Gamepad driver2;
+    private final Servo kick;
 
     // Toggle state
     private boolean outtakeOn = false;
@@ -37,8 +39,9 @@ public class Outtake {
 
         outtakeR = opMode.hardwareMap.get(
                 DcMotorEx.class, "outtakeR");
+        kick = opMode.hardwareMap.get(Servo.class,"kick");
 
-        outtakeB.setDirection(DcMotor.Direction.REVERSE);
+
         outtakeR.setDirection(DcMotor.Direction.REVERSE);
 
         outtakeB.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
@@ -57,6 +60,7 @@ public class Outtake {
     public void teleOp() {
         handleToggle();
         handleSpeedAdjust();
+        kickBall();
 
         if (outtakeOn) {
             outtakeB.setVelocity(outtakePower);
@@ -114,7 +118,15 @@ public class Outtake {
         outtakeOn = false;
         stop();
     }
-
+    //Kick Ball Out
+    public void kickBall(){
+        if(driver2.dpad_left){
+            kick.setPosition(0);
+        }
+        else{
+            kick.setPosition(0.8);
+        }
+    }
     // Telemetry
     private void sendTelemetry() {
         opMode.telemetry.addData(
@@ -130,5 +142,23 @@ public class Outtake {
         opMode.telemetry.addData(
                 "Outtake R Velocity",
                 "%.0f", outtakeR.getVelocity());
+    }
+
+    public void shootOn(int velocity) {
+        outtakeB.setVelocity(velocity);
+        outtakeR.setVelocity(velocity);
+    }
+
+    public void shootOff() {
+        outtakeB.setVelocity(0);
+        outtakeR.setVelocity(0);
+    }
+
+    public void kickAuto() {
+        kick.setPosition(0);
+    }
+
+    public void resetKickAuto() {
+        kick.setPosition(0.8);
     }
 }

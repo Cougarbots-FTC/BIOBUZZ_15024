@@ -7,6 +7,7 @@ public class intakeLatch {
     private Servo intakeLatch;
     public intakeLatch(HardwareMap hardwareMap) {
         intakeLatch = hardwareMap.get(Servo.class, "intakeLatch");
+        intakeLatch.setDirection(Servo.Direction.REVERSE);
     }
 //call this releaseLatch in the autos
     public void releaseLatch() {
