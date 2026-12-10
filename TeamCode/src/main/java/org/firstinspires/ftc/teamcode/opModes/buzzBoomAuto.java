@@ -34,7 +34,6 @@ public class buzzBoomAuto extends LinearOpMode {
         intake = new Intake(this);
         // Initial positions
         // intakeLatch.setPosition(1.0);
-        outtake.resetKickAuto();
         outtake.shootOff();
 
         telemetry.addLine("Buzz Shooting Auto Ready");
@@ -66,13 +65,7 @@ public class buzzBoomAuto extends LinearOpMode {
 
             intake.deliveryOff();
 
-            sleep(300);
-
-            outtake.kickAuto();
-            sleep(500);
-            outtake.resetKickAuto();
-
-            sleep(1500);
+            sleep(2300);
 
 
 // BALL 2
@@ -81,13 +74,7 @@ public class buzzBoomAuto extends LinearOpMode {
 
             intake.deliveryOff();
 
-            sleep(300);
-
-            outtake.kickAuto();
-            sleep(500);
-            outtake.resetKickAuto();
-
-            sleep(1500);
+            sleep(2300);
 
 
 // BALL 3
@@ -96,13 +83,7 @@ public class buzzBoomAuto extends LinearOpMode {
 
             intake.deliveryOff();
 
-            sleep(300);
-
-            outtake.kickAuto();
-            sleep(500);
-            outtake.resetKickAuto();
-
-            sleep(2000);
+            sleep(2300);
 
 
 // STEP 4: Stop shooter

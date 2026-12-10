@@ -61,23 +61,22 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import org.firstinspires.ftc.teamcode.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.subsystems.Outtake;
 import org.firstinspires.ftc.teamcode.subsystems.intakeLatch;
-import org.firstinspires.ftc.teamcode.subsystems.Paths;
+//import org.firstinspires.ftc.teamcode.subsystems.Paths;
 @Autonomous(name = "Buzz Auto")
 public class buzzAuto extends LinearOpMode {
 
-    private Paths paths;
+    //private Paths paths;
     private intakeLatch intakeLatch;
     private Intake intake;
     private Outtake outtake;
 
     @Override
     public void runOpMode() {
-        paths = new Paths();
+        //paths = new Paths();
         intakeLatch = new intakeLatch(hardwareMap);
         intake = new Intake(this);
         outtake = new Outtake(this);
 
-        outtake.resetKickAuto();
         outtake.shootOff();
 
         waitForStart();
@@ -88,9 +87,9 @@ public class buzzAuto extends LinearOpMode {
             sleep(500);
 
             // Paths
-            paths.path1();
-            paths.path2();
-            paths.path3();
+            //paths.path1();
+            //paths.path2();
+            //paths.path3();
 
             // Shoot
             outtake.shootOn(1525);
@@ -99,35 +98,24 @@ public class buzzAuto extends LinearOpMode {
             intake.deliveryOn(1.0);
             sleep(100);
             intake.deliveryOff();
-            sleep(300);
-            outtake.kickAuto();
-            sleep(500);
-            outtake.resetKickAuto();
-            sleep(1500);
+            sleep(2300);
 
             intake.deliveryOn(1.0);
             sleep(400);
             intake.deliveryOff();
-            sleep(300);
-            outtake.kickAuto();
-            sleep(500);
-            outtake.resetKickAuto();
-            sleep(1500);
+            sleep(2300);
 
             intake.deliveryOn(1.0);
             sleep(400);
             intake.deliveryOff();
-            sleep(300);
-            outtake.kickAuto();
-            sleep(500);
-            outtake.resetKickAuto();
-            sleep(2000);
+            sleep(2300);
 
             outtake.shootOff();
             intake.deliveryOff();
 
             // Intake + remaining paths
             intake.intakeOn(1.0);
+            /*
             paths.path4();
             paths.path5();
             intake.intakeOff();
@@ -135,6 +123,8 @@ public class buzzAuto extends LinearOpMode {
             paths.path6();
             paths.path7();
             paths.path8();
+            */
+
         }
     }
 }

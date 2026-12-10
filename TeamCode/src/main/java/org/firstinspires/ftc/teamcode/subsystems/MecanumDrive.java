@@ -15,14 +15,10 @@ public class MecanumDrive {
     private DcMotor back_right = null;
 
     private final LinearOpMode opMode;
-    private final Gamepad driver1;
-    private final Gamepad driver2;
     private final ElapsedTime runtime = new ElapsedTime();
 
     public MecanumDrive(LinearOpMode opMode) {
         this.opMode = opMode; // Fix: Save LinearOpMode reference
-        this.driver1 = opMode.gamepad1;
-        this.driver2 = opMode.gamepad2;
 
         HardwareMap hardwareMap = opMode.hardwareMap;
 
@@ -41,9 +37,11 @@ public class MecanumDrive {
     }
 
     public void teleOp() {
+        Gamepad driver1 = opMode.gamepad1;
+
         double speed = (driver1 != null && driver1.right_bumper) ? 0.5 : 1.0;
 
-        double vertical = driver1 != null ? driver1.left_stick_y : 0;
+        double vertical = driver1 != null ? -driver1.left_stick_y : 0;
         double horizontal = driver1 != null ? driver1.left_stick_x * 1.1 : 0;
         double pivot = driver1 != null ? driver1.right_stick_x : 0;
 
@@ -88,10 +86,10 @@ public class MecanumDrive {
     }
 
     public void turnForTime(long milliseconds, double power) {
-        front_left.setPower(power);
-        back_left.setPower(power);
-        front_right.setPower(-power);
-        back_right.setPower(-power);
+        front_left.setPower(-power);
+        back_left.setPower(-power);
+        front_right.setPower(power);
+        back_right.setPower(power);
 
         runtime.reset();
         while (opMode.opModeIsActive() && runtime.milliseconds() < milliseconds) {

@@ -9,8 +9,7 @@ public class Delivery {
     private final OpMode opMode;
     private final DcMotor deliveryMotor;
 
-    private static final double DELIVERY_POWER = 1.5;
-    private static final double TRIGGER_THRESHOLD = 0.1;
+    private static final double DELIVERY_POWER = 1.0;
 
     public Delivery(OpMode opMode) {
         this.opMode = opMode;
@@ -24,36 +23,21 @@ public class Delivery {
     }
 
     public void teleOp() {
+        com.qualcomm.robotcore.hardware.Gamepad g2 = opMode.gamepad2;
 
-        boolean g1Forward =
-                opMode.gamepad1.right_trigger > TRIGGER_THRESHOLD;
-        boolean g1Reverse =
-                opMode.gamepad1.left_trigger > TRIGGER_THRESHOLD;
-
-        boolean g2Forward =
-                opMode.gamepad2.right_trigger > TRIGGER_THRESHOLD;
-        boolean g2Reverse =
-                opMode.gamepad2.left_trigger > TRIGGER_THRESHOLD;
+        boolean deliveryIn = g2 != null && g2.right_bumper;
+        boolean deliveryOut = g2 != null && g2.left_bumper;
 
         double power = 0.0;
-
-        // Either driver can operate the delivery independently.
-        boolean forward = g1Forward || g2Forward;
-        boolean reverse = g1Reverse || g2Reverse;
-
-        if (forward && !reverse) {
+        if (deliveryIn && !deliveryOut) {
             power = DELIVERY_POWER;
-        } else if (reverse && !forward) {
+        } else if (deliveryOut && !deliveryIn) {
             power = -DELIVERY_POWER;
         }
 
         deliveryMotor.setPower(power);
 
         opMode.telemetry.addData("Delivery Power", power);
-        opMode.telemetry.addData("Driver 1 Forward", g1Forward);
-        opMode.telemetry.addData("Driver 1 Reverse", g1Reverse);
-        opMode.telemetry.addData("Driver 2 Forward", g2Forward);
-        opMode.telemetry.addData("Driver 2 Reverse", g2Reverse);
     }
 
     public void deliveryOn(double power) {

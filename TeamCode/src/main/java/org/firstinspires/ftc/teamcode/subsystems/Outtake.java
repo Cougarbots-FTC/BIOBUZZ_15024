@@ -4,9 +4,6 @@ package org.firstinspires.ftc.teamcode.subsystems;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
-import com.qualcomm.robotcore.hardware.DcMotorSimple;
-import com.qualcomm.robotcore.hardware.Gamepad;
-import com.qualcomm.robotcore.hardware.Servo;
 
 public class Outtake {
 
@@ -14,33 +11,28 @@ public class Outtake {
     private final DcMotorEx outtakeB;
     private final DcMotorEx outtakeR;
 
-    // OpMode and controller
+    // OpMode
     private final OpMode opMode;
-    private final Gamepad driver2;
-    private final Servo kick;
 
     // Toggle state
     private boolean outtakeOn = false;
     private boolean prevX = false;
 
     // Speed control (encoder ticks per second)
-        private int outtakePower = 1400;
+    private int outtakePower = 1400;
 
     private static final int POWER_STEP = 25;
-    private static final int MAX_POWER = 2000   ;
+    private static final int MAX_POWER = 2000;
     private static final int MIN_POWER = 0;
 
     public Outtake(OpMode opMode) {
         this.opMode = opMode;
-        this.driver2 = opMode.gamepad2;
 
         outtakeB = opMode.hardwareMap.get(
                 DcMotorEx.class, "outtakeB");
 
         outtakeR = opMode.hardwareMap.get(
                 DcMotorEx.class, "outtakeR");
-        kick = opMode.hardwareMap.get(Servo.class,"kick");
-
 
         outtakeR.setDirection(DcMotor.Direction.REVERSE);
 
@@ -60,7 +52,6 @@ public class Outtake {
     public void teleOp() {
         handleToggle();
         handleSpeedAdjust();
-        kickBall();
 
         if (outtakeOn) {
             outtakeB.setVelocity(outtakePower);
@@ -72,9 +63,9 @@ public class Outtake {
         sendTelemetry();
     }
 
-    // Toggle ON/OFF with gamepad 2 X
+    // Toggle ON/OFF with gamepad 2 or gamepad 1 X
     private void handleToggle() {
-        boolean xPressed = driver2.x;
+        boolean xPressed = opMode.gamepad2.x || opMode.gamepad1.x;
 
         if (xPressed && !prevX) {
             outtakeOn = !outtakeOn;
@@ -83,13 +74,13 @@ public class Outtake {
         prevX = xPressed;
     }
 
-    // Adjust speed with gamepad 2 D-pad
+    // Adjust speed with D-pad
     private void handleSpeedAdjust() {
-        if (driver2.dpadUpWasPressed()) {
+        if (opMode.gamepad2.dpadUpWasPressed() || opMode.gamepad1.dpadUpWasPressed()) {
             outtakePower += POWER_STEP;
         }
 
-        if (driver2.dpadDownWasPressed()) {
+        if (opMode.gamepad2.dpadDownWasPressed() || opMode.gamepad1.dpadDownWasPressed()) {
             outtakePower -= POWER_STEP;
         }
 
@@ -118,15 +109,7 @@ public class Outtake {
         outtakeOn = false;
         stop();
     }
-    //Kick Ball Out
-    public void kickBall(){
-        if(driver2.dpad_left){
-            kick.setPosition(0);
-        }
-        else{
-            kick.setPosition(0.8);
-        }
-    }
+
     // Telemetry
     private void sendTelemetry() {
         opMode.telemetry.addData(
@@ -152,13 +135,5 @@ public class Outtake {
     public void shootOff() {
         outtakeB.setVelocity(0);
         outtakeR.setVelocity(0);
-    }
-
-    public void kickAuto() {
-        kick.setPosition(0);
-    }
-
-    public void resetKickAuto() {
-        kick.setPosition(0.8);
     }
 }

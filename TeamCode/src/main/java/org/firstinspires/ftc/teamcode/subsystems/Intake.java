@@ -3,28 +3,20 @@ package org.firstinspires.ftc.teamcode.subsystems;
 
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
-import com.qualcomm.robotcore.hardware.Gamepad;
 
 public class Intake {
 
     private final DcMotor intakeMotor1;
-    private final DcMotor intakeMotor2;
-    private final Gamepad driver1;
-    private final Gamepad driver2;
+    private final OpMode opMode;
 
     private static final double INTAKE_POWER = 1.0;
     private static final double REVERSE_POWER = -1.0;
     private static final double TRIGGER_THRESHOLD = 0.1;
 
     public Intake(OpMode opMode) {
-
-        driver1 = opMode.gamepad1;
-        driver2 = opMode.gamepad2;
+        this.opMode = opMode;
         intakeMotor1 = opMode.hardwareMap.get(
                 DcMotor.class, "intakeMotor");
-
-        intakeMotor2 = opMode.hardwareMap.get(
-                DcMotor.class, "deliveryMotor");
 
         intakeMotor1.setDirection(DcMotor.Direction.FORWARD);
         intakeMotor1.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
@@ -33,26 +25,21 @@ public class Intake {
     }
 
     public void teleOp() {
+        com.qualcomm.robotcore.hardware.Gamepad g1 = opMode.gamepad1;
+        com.qualcomm.robotcore.hardware.Gamepad g2 = opMode.gamepad2;
 
-        // Driver 1 keeps trigger control
-        boolean g1Forward =
-                driver1.left_trigger > TRIGGER_THRESHOLD;
-        boolean g1Reverse =
-                driver1.right_trigger > TRIGGER_THRESHOLD;
+        boolean g1In = g1 != null && g1.right_trigger > TRIGGER_THRESHOLD;
+        boolean g1Out = g1 != null && g1.left_trigger > TRIGGER_THRESHOLD;
 
-        // Driver 2 uses thumbsticks
-        boolean g2Forward =
-                driver2.right_stick_y < -TRIGGER_THRESHOLD;
-        boolean g2Reverse =
-                driver2.left_stick_y < -TRIGGER_THRESHOLD;
+        boolean g2In = g2 != null && g2.right_trigger > TRIGGER_THRESHOLD;
+        boolean g2Out = g2 != null && g2.left_trigger > TRIGGER_THRESHOLD;
 
-        if (g1Forward || g2Forward) {
-            if (!(g1Reverse || g2Reverse)) {
-                intakeMotor1.setPower(INTAKE_POWER);
-            } else {
-                intakeMotor1.setPower(0);
-            }
-        } else if (g1Reverse || g2Reverse) {
+        boolean intakeIn = g1In || g2In;
+        boolean intakeOut = g1Out || g2Out;
+
+        if (intakeIn && !intakeOut) {
+            intakeMotor1.setPower(INTAKE_POWER);
+        } else if (intakeOut && !intakeIn) {
             intakeMotor1.setPower(REVERSE_POWER);
         } else {
             intakeMotor1.setPower(0);
@@ -70,12 +57,12 @@ public class Intake {
 
     // Run delivery motor during autonomous shooting
     public void deliveryOn(double power) {
-        intakeMotor2.setPower(
+        intakeMotor1.setPower(
                 Math.max(-1.0, Math.min(1.0, power)));
     }
 
     // Stop delivery motor
     public void deliveryOff() {
-        intakeMotor2.setPower(0);
+        intakeMotor1.setPower(0);
     }
 }
