@@ -77,6 +77,7 @@ public class buzzAuto extends LinearOpMode {
         intake = new Intake(this);
         outtake = new Outtake(this);
 
+        outtake.resetKickAuto();
         outtake.shootOff();
 
         waitForStart();
@@ -98,17 +99,29 @@ public class buzzAuto extends LinearOpMode {
             intake.deliveryOn(1.0);
             sleep(100);
             intake.deliveryOff();
-            sleep(2300);
+            sleep(300);
+            outtake.kickAuto();
+            sleep(500);
+            outtake.resetKickAuto();
+            sleep(1500);
 
             intake.deliveryOn(1.0);
             sleep(400);
             intake.deliveryOff();
-            sleep(2300);
+            sleep(300);
+            outtake.kickAuto();
+            sleep(500);
+            outtake.resetKickAuto();
+            sleep(1500);
 
             intake.deliveryOn(1.0);
             sleep(400);
             intake.deliveryOff();
-            sleep(2300);
+            sleep(300);
+            outtake.kickAuto();
+            sleep(500);
+            outtake.resetKickAuto();
+            sleep(2000);
 
             outtake.shootOff();
             intake.deliveryOff();

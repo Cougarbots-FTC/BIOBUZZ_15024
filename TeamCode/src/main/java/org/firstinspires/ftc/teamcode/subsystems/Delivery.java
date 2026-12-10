@@ -8,8 +8,8 @@ public class Delivery {
 
     private final OpMode opMode;
     private final DcMotor deliveryMotor;
+    private final double DELIVERY_POWER = 1;
 
-    private static final double DELIVERY_POWER = 1.0;
 
     public Delivery(OpMode opMode) {
         this.opMode = opMode;
@@ -23,16 +23,24 @@ public class Delivery {
     }
 
     public void teleOp() {
+        com.qualcomm.robotcore.hardware.Gamepad g1 = opMode.gamepad1;
         com.qualcomm.robotcore.hardware.Gamepad g2 = opMode.gamepad2;
-
-        boolean deliveryIn = g2 != null && g2.right_bumper;
-        boolean deliveryOut = g2 != null && g2.left_bumper;
+        boolean deliveryIn1 = g1 != null && g1.right_bumper;
+        boolean deliveryOut1 = g1 != null && g1.left_bumper;
 
         double power = 0.0;
-        if (deliveryIn && !deliveryOut) {
-            power = DELIVERY_POWER;
-        } else if (deliveryOut && !deliveryIn) {
+        if (deliveryIn1 && !deliveryOut1) {
             power = -DELIVERY_POWER;
+        } else if (deliveryOut1 && !deliveryIn1) {
+            power = DELIVERY_POWER;
+        }
+
+        boolean deliveryIn2 = g2 != null && g2.right_bumper;
+        boolean deliveryOut2 = g2 != null && g2.left_bumper;
+        if (deliveryIn2 && !deliveryOut2) {
+            power = -DELIVERY_POWER;
+        } else if (deliveryOut2 && !deliveryIn2) {
+            power = DELIVERY_POWER;
         }
 
         deliveryMotor.setPower(power);

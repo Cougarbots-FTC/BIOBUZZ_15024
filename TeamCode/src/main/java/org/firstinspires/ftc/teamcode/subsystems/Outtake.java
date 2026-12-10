@@ -4,6 +4,9 @@ package org.firstinspires.ftc.teamcode.subsystems;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
+import com.qualcomm.robotcore.hardware.Gamepad;
+import com.qualcomm.robotcore.hardware.Servo;
 
 public class Outtake {
 
@@ -11,7 +14,7 @@ public class Outtake {
     private final DcMotorEx outtakeB;
     private final DcMotorEx outtakeR;
 
-    // OpMode
+    // OpMode and controller
     private final OpMode opMode;
 
     // Toggle state
@@ -27,12 +30,15 @@ public class Outtake {
 
     public Outtake(OpMode opMode) {
         this.opMode = opMode;
+        //this.driver2 = opMode.gamepad2;
 
         outtakeB = opMode.hardwareMap.get(
                 DcMotorEx.class, "outtakeB");
 
         outtakeR = opMode.hardwareMap.get(
                 DcMotorEx.class, "outtakeR");
+        /*kick = opMode.hardwareMap.get(Servo.class,"kick");*/
+
 
         outtakeR.setDirection(DcMotor.Direction.REVERSE);
 
